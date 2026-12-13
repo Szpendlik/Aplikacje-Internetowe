@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CalcController;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+*/
+
+// Przekierowanie ze strony głównej do kalkulatora
+Route::get('/', function () {
+    return redirect()->route('calc.index');
+});
+
+// Trasy publiczne uwierzytelniania (logowanie / wylogowanie)
+Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+
+// Trasy chronione przez Middleware (odpowiednik dawnego check.php)
+Route::middleware(['check.role'])->group(function () {
+    Route::get('/calc', [CalcController::class, 'index'])->name('calc.index');
+    Route::post('/calc', [CalcController::class, 'calculate'])->name('calc.calculate');
+});
