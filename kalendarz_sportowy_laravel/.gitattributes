@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.blade.php diff=html
+*.css diff=css
+*.html diff=html
+*.md diff=markdown
+*.php diff=php
+*.sql diff=sql
+*.svg text eol=lf
+/artisan text eol=lf
