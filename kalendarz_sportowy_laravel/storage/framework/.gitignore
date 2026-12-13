@@ -1,0 +1,14 @@
+compiled.php
+config.php
+down
+events.scanned.php
+maintenance.php
+routes-v7.php
+schedule-*
+services.json
+packages.php
+!cache/
+!sessions/
+!testing/
+!views/
+!.gitignore
